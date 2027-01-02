@@ -8,11 +8,15 @@ import retrofit2.http.Query
 
 interface ApiService {
     @GET("v1/sessions")
-    suspend fun getSessions(@Query("session_name") sessionName : String = "Race") : List<SessionDto>
+    suspend fun getSessions(
+        @Query("session_name") sessionName: String? = "Race",
+        @Query("session_key") sessionKey: String? = null,
+        @Query("year") year: Int? = null,
+    ): List<SessionDto>
 
     @GET("v1/session_result")
-    suspend fun getResultSession(@Query("session_key") sessionKey: Int) : List<SessionResultDto>
+    suspend fun getResultSession(@Query("session_key") sessionKey: String = "latest"): List<SessionResultDto>
 
     @GET("v1/drivers")
-    suspend fun getResultDriver(@Query("session_key") sessionKey: Int) : List<DriverResultDto>
+    suspend fun getResultDriver(@Query("session_key") sessionKey: String = "latest"): List<DriverResultDto>
 }
